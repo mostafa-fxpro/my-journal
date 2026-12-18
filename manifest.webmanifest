@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "ژورنال من (معاملات و بکتست)",
+  "short_name": "ژورنال من",
+  "description": "ژورنال معاملاتی و بکتست استراتژی؛ ثبت معامله‌ها، آمار و تحلیل",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c10",
+  "theme_color": "#080c10",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
