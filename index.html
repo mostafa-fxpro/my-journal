@@ -582,6 +582,7 @@ html body .vsw button.on[data-go="rev"]{background:var(--dn);color:#fff;border-c
 <div class="sg">🎨 ظاهر</div><div class="card"><button id="st-th" type="button" style="width:100%">🎨 تم، سبک و تراکم</button></div>
 <div class="sg">🗂 فهرست‌های من</div><div class="card"><div class="chips" id="st-lists"></div></div>
 <div class="sg">🔔 هشدارها و رفتار</div><div class="card"><button id="st-wn" type="button" style="width:100%">🔔 هشدار SL پشت‌سرهم، اورترید و حد ضرر روز</button><label style="display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink);font-size:13.5px"><input id="st-ask" type="checkbox" style="width:20px;height:20px;min-height:20px"> بعد از هر SL دلیلش را بپرس</label></div>
+<div class="sg">📲 نصب اپ</div><div class="card"><button id="st-install" type="button" class="pri" style="width:100%">📲 نصب روی گوشی</button><div class="sm" id="st-install-msg" style="margin-top:6px">اپ را مثل یک برنامه روی صفحه اصلی گوشی نصب کن؛ آفلاین هم کار می‌کند.</div></div>
 <div class="sg">ℹ️ راهنما</div><div class="card"><button id="st-help" type="button" style="width:100%">📖 نمایش دوباره‌ی آموزش</button><div class="sm" style="margin-top:6px">نسخه ۲۹</div></div>
 <div class="sg" style="color:var(--dn)">⚠️ منطقه خطر</div><div id="g-danger"></div>
 </section>
@@ -1647,35 +1648,51 @@ if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){
 #fxbt-install button.go{background:var(--acc,#4da3ff);color:var(--accfg,#04101c);font-weight:700}
 </style>
 <script>
-/* راهنمای نصب PWA (اندروید، آیفون، و مرورگر داخلی تلگرام) */
+/* راهنمای نصب PWA (اندروید، آیفون، مرورگر داخلی تلگرام) + دکمه نصب در تنظیمات */
 (function(){
   var KEY="fxbt-install-hide",ua=navigator.userAgent||"",dp=null;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-  if(standalone||!/^https?:$/.test(location.protocol))return;
+  var web=/^https?:$/.test(location.protocol);
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   var android=/Android/.test(ua);
   var inApp=/Telegram|Instagram|FBAN|FBAV|Line\//i.test(ua)||(android&&/; wv\)/.test(ua))||(ios&&!/Safari|CriOS|FxiOS/.test(ua))||!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);
+  function dismissed(){var t=+ls(KEY)||0;return !!t&&Date.now()-t<7*864e5}
   function hide(save){var b=document.getElementById("fxbt-install");if(b)b.remove();if(save)ls(KEY,String(Date.now()))}
+  function steps(){
+    if(inApp)return ios?"این صفحه داخل مرورگر یک برنامه (مثلاً تلگرام) باز شده. دکمه ⋯ یا Share را بزن، «Open in Safari» را انتخاب کن و از آنجا نصب کن."
+      :"این صفحه داخل مرورگر یک برنامه (مثلاً تلگرام) باز شده. منوی ⋮ بالای صفحه را بزن، «Open in browser» یا «باز کردن در Chrome» را انتخاب کن و از آنجا نصب کن.";
+    if(ios)return "دکمه Share (مربع با فلش) را بزن، بعد «Add to Home Screen» و سپس «Add».";
+    if(android)return "منوی ⋮ مرورگر Chrome را بزن و «Install app» (یا «Add to Home screen») را انتخاب کن.";
+    return "از آیکون نصب کنار نوار آدرس Chrome یا Edge استفاده کن، یا از منوی مرورگر «Install».";
+  }
   function show(title,text,withInstall){
     if(document.getElementById("fxbt-install"))return;
     var d=document.createElement("div");d.id="fxbt-install";
     d.innerHTML="<b>"+title+"</b><div>"+text+"</div><div class=ib>"+(withInstall?"<button class=go id=fxbt-go>📲 نصب اپ</button>":"")+"<button id=fxbt-x>بعداً</button></div>";
     document.body.appendChild(d);
     d.querySelector("#fxbt-x").onclick=function(){hide(true)};
-    var g=d.querySelector("#fxbt-go");
-    if(g)g.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;hide(false)})};
+    var g=d.querySelector("#fxbt-go");if(g)g.onclick=doInstall;
   }
-  var t=+ls(KEY)||0;if(t&&Date.now()-t<7*864e5)return;   // یک هفته دوباره نشان نده
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!inApp)show("نصب روی گوشی","با نصب، اپ مثل یک برنامه معمولی روی صفحه اصلی می‌نشیند و آفلاین هم کار می‌کند.",true)});
-  window.addEventListener("appinstalled",function(){hide(false)});
+  function doInstall(){if(!dp)return;var p=dp;dp=null;p.prompt();p.userChoice.then(function(){hide(false)})}
+  function wire(){
+    var b=document.getElementById("st-install"),m=document.getElementById("st-install-msg");
+    if(!b||!m)return;
+    if(standalone){b.disabled=true;b.textContent="✅ نصب شده";m.textContent="اپ روی همین گوشی نصب است.";return}
+    if(!web){m.textContent="برای نصب، اپ را از لینک اینترنتی (https) باز کن، نه از فایل ذخیره‌شده.";return}
+    b.onclick=function(){if(dp){doInstall();return}m.textContent=steps()};
+  }
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();dp=e;
+    if(!standalone&&!inApp&&!dismissed())show("نصب روی گوشی","با نصب، اپ مثل یک برنامه معمولی روی صفحه اصلی می‌نشیند و آفلاین هم کار می‌کند.",true);
+  });
+  window.addEventListener("appinstalled",function(){hide(false);standalone=true;dp=null;wire()});
+  wire();
+  if(standalone||!web)return;
   window.addEventListener("load",function(){setTimeout(function(){
-    if(document.getElementById("fxbt-install"))return;
-    if(inApp){
-      show("برای نصب، اپ را در مرورگر باز کن",ios?"این صفحه داخل مرورگر برنامه (مثلاً تلگرام) باز شده. دکمه ⋯ یا Share بالا/پایین را بزن و «Open in Safari» را انتخاب کن؛ بعد از آنجا نصب کن.":"این صفحه داخل مرورگر برنامه (مثلاً تلگرام) باز شده. منوی ⋮ بالای صفحه را بزن و «Open in browser» یا «باز کردن در Chrome» را انتخاب کن؛ بعد از آنجا نصب کن.",false);
-    }else if(ios){
-      show("نصب روی آیفون","دکمه <b style=\"display:inline\">Share</b> (مربع با فلش) را بزن، بعد «Add to Home Screen» و سپس «Add».",false);
-    }
+    if(document.getElementById("fxbt-install")||dismissed())return;
+    if(inApp)show("برای نصب، اپ را در مرورگر باز کن",steps(),false);
+    else if(ios)show("نصب روی آیفون",steps(),false);
   },2500)});
 })();
 </script>
