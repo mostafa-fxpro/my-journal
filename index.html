@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ژورنال من</title>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap"></noscript>
-<script>window.ACC={blue:["آبی","#4da3ff"],violet:["بنفش","#9d8cff"],green:["سبز","#2fd98a"],cyan:["فیروزه‌ای","#22d3ee"],orange:["نارنجی","#ff9f43"],pink:["صورتی","#ff6fa5"],gold:["طلایی","#f2c14e"]};window.applyAcc=function(n){var c=ACC[n]||ACC.blue,s=document.documentElement.style;s.setProperty("--acc",c[1]);s.setProperty("--p1",c[1]);s.setProperty("--p2",c[1]);s.setProperty("--accfg","#04101c")};try{var t=localStorage.getItem("fxbt-theme");if(t)document.documentElement.setAttribute("data-theme",t);var s=localStorage.getItem("fxbt-style"),ok=window.CSS&&CSS.supports&&CSS.supports("background","color-mix(in srgb,red,blue)");var st=(s==="glass")?"glass":(s==="plain"||!ok)?"plain":(s==="flat")?"flat":"mint";if(st!=="glass")document.documentElement.setAttribute("data-style",st);var dn=localStorage.getItem("fxbt-den");if(dn==="comfy")document.documentElement.setAttribute("data-den","comfy")}catch(e){}var ac0="blue";try{ac0=localStorage.getItem("fxbt-accent")||"blue"}catch(e){}applyAcc(ac0);
+<script>window.ACC={blue:["آبی","#4da3ff"],violet:["بنفش","#9d8cff"],green:["سبز","#2fd98a"],cyan:["فیروزه‌ای","#22d3ee"],orange:["نارنجی","#ff9f43"],pink:["صورتی","#ff6fa5"],gold:["طلایی","#f2c14e"]};window.applyAcc=function(n){var c=ACC[n]||ACC.blue,s=document.documentElement.style;s.setProperty("--acc",c[1]);s.setProperty("--p1",c[1]);s.setProperty("--p2",c[1]);s.setProperty("--accfg","#04101c")};try{var t=localStorage.getItem("fxbt-theme")||"dark";if(t!=="auto")document.documentElement.setAttribute("data-theme",t);var s=localStorage.getItem("fxbt-style"),ok=window.CSS&&CSS.supports&&CSS.supports("background","color-mix(in srgb,red,blue)");var st=(s==="glass")?"glass":(s==="plain"||!ok)?"plain":(s==="flat")?"flat":(s==="mint")?"mint":"glass";if(st!=="glass")document.documentElement.setAttribute("data-style",st);var dn=localStorage.getItem("fxbt-den");if(dn==="comfy")document.documentElement.setAttribute("data-den","comfy")}catch(e){}var ac0="blue";try{ac0=localStorage.getItem("fxbt-accent")||"blue"}catch(e){}applyAcc(ac0);
 window.addEventListener("error",function(e){if(e.target&&e.target!==window)return;if(!e.filename&&!e.lineno&&/^Script error\.?$/.test(e.message||""))return;var m=(e.message||"خطای نامشخص")+(e.lineno?" (خط "+e.lineno+")":"");function show(){if(document.getElementById("errbar"))return;var d=document.createElement("div");d.id="errbar";d.setAttribute("style","position:fixed;top:0;left:0;right:0;z-index:99;background:#d23b3b;color:#fff;padding:8px 12px;font:13px/1.6 Tahoma,sans-serif;text-align:right;direction:rtl;cursor:pointer");d.textContent="⚠️ خطایی در اپ رخ داد: "+m+" — صفحه را دوباره بارگذاری کن، یا فایل را در Chrome یا Safari باز کن. اگر ادامه داشت، این پیام را برای سازنده بفرست. (لمس = بستن)";d.onclick=function(){d.remove()};document.body.appendChild(d)}if(document.body)show();else document.addEventListener("DOMContentLoaded",show)});
 </script>
 <style>
@@ -366,7 +366,7 @@ html:is([data-style="flat"],[data-style="mint"]) .vsw button.on{background:var(-
 html:is([data-style="flat"],[data-style="mint"]) .cd{border-radius:10px;min-height:72px}
 html:is([data-style="flat"],[data-style="mint"]) .cd.today{outline-color:var(--p1)}
 
-@media (min-width:960px){html:is([data-style="flat"],[data-style="mint"]) main{max-width:1040px}html:is([data-style="flat"],[data-style="mint"]) #an,html:is([data-style="flat"],[data-style="mint"]) #v-stats .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}html:is([data-style="flat"],[data-style="mint"]) #an>.card{margin-bottom:0}}
+@media (min-width:960px){html main{max-width:1040px}html #an,html #v-stats .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}html #an>.card{margin-bottom:0}}
 #tsh{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#tsh>div{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
 
 html[data-style="mint"]{--chip-h:32px;--btn-h:40px;--res-h:48px;--nav-h:56px;--fs:14px}
@@ -428,7 +428,7 @@ html body .vsw button.on[data-go="rev"]{background:var(--dn);color:#fff;border-c
 #ob-st{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}#ob-st button{flex:1 1 45%}#ob-st button.on{background:var(--p1);color:var(--accfg,#fff);border-color:transparent;font-weight:800}
 #ob-acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 4px}
 .dnc .t{display:flex;justify-content:space-between;align-items:center}
-@media (min-width:960px){html:is([data-style="flat"],[data-style="mint"]) #an{display:block;column-count:2;column-gap:12px}html:is([data-style="flat"],[data-style="mint"]) #an>.card{break-inside:avoid;margin-bottom:12px}html:is([data-style="flat"],[data-style="mint"]) #an>.lb,html:is([data-style="flat"],[data-style="mint"]) #an>.card:last-child{column-span:all}html:is([data-style="flat"],[data-style="mint"]) #an>.lb{margin:6px 0}}
+@media (min-width:960px){html #an{display:block;column-count:2;column-gap:12px}html #an>.card{break-inside:avoid;margin-bottom:12px}html #an>.lb,html #an>.card:last-child{column-span:all}html #an>.lb{margin:6px 0}}
 
 /* ===== نوار پایین شناور (مثل گلس) برای تیره / تخت / ساده ===== */
 html[data-style] nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:616px;margin-inline:auto;padding:6px;border:1px solid var(--line);border-radius:30px;background:var(--card);box-shadow:0 14px 40px rgba(0,0,0,.28);min-height:0}
@@ -437,7 +437,7 @@ html[data-style] nav button.on{background:color-mix(in srgb,var(--p1) 88%,transp
 html[data-style] body{padding-bottom:calc(var(--nav-h,56px) + 48px)}
 html[data-style] #toast{bottom:calc(var(--nav-h,56px) + 44px)}
 html[data-style] #fxbt-install{bottom:calc(var(--nav-h,56px) + env(safe-area-inset-bottom,0px) + 30px)}
-@media (min-width:960px){html:is([data-style="flat"],[data-style="mint"]) :is(#v-add,#v-quick,#v-rev,#v-exp){max-width:720px;margin-inline:auto}}
+@media (min-width:960px){html main:has(:is(#v-add,#v-quick,#v-rev,#v-exp):not([hidden])){max-width:720px}}
 input[type=file]{color:var(--mute);font:inherit;font-size:13px}
 input[type=file]::file-selector-button{font:inherit;font-size:13px;background:var(--p1);color:var(--accfg,#fff);border:0;border-radius:8px;padding:6px 14px;margin-inline-end:10px;cursor:pointer}
 </style>
@@ -1063,16 +1063,16 @@ const JM=["فروردین","اردیبهشت","خرداد","تیر","مرداد"
 const faD=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 function toJal(gy,gm,gd){const g=[0,31,59,90,120,151,181,212,243,273,304,334];let jy=gy<=1600?0:979;gy-=gy<=1600?621:1600;const g2=gm>2?gy+1:gy;let days=365*gy+Math.floor((g2+3)/4)-Math.floor((g2+99)/100)+Math.floor((g2+399)/400)-80+gd+g[gm-1];jy+=33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);const jd=1+(days<186?days%31:(days-186)%30);return [jy,jm,jd]}
 function jd(d){if(!d)return"";const p=d.split("-").map(Number);if(p.length<3||p.some(isNaN))return"";const j=toJal(p[0],p[1],p[2]);return faD(j[2])+" "+JM[j[1]-1]+" "+faD(j[0])}
-const mqd=matchMedia("(prefers-color-scheme: dark)");let thm=null;try{thm=localStorage.getItem("fxbt-theme")}catch(e){}
+const mqd=matchMedia("(prefers-color-scheme: dark)");let thm="dark";try{const v=localStorage.getItem("fxbt-theme");thm=v==="auto"?null:(v||"dark")}catch(e){}
 function isDark(){let m=false;try{m=effStyle()==="mint"}catch(e){}return m||(thm?thm==="dark":mqd.matches)}
 function applyTheme(){const r=document.documentElement;if(thm)r.setAttribute("data-theme",thm);else r.removeAttribute("data-theme")}
 let sty=null;try{sty=localStorage.getItem("fxbt-style")}catch(e){}
-const CSSOK=!!(window.CSS&&CSS.supports&&CSS.supports("background","color-mix(in srgb,red,blue)"));const effStyle=()=>sty==="glass"?"glass":(sty==="plain"||!CSSOK)?"plain":(sty==="flat")?"flat":"mint";
+const CSSOK=!!(window.CSS&&CSS.supports&&CSS.supports("background","color-mix(in srgb,red,blue)"));const effStyle=()=>sty==="glass"?"glass":(sty==="plain"||!CSSOK)?"plain":(sty==="flat")?"flat":(sty==="mint")?"mint":"glass";
 function applyStyle(){const r=document.documentElement;const e=effStyle();if(e!=="glass")r.setAttribute("data-style",e);else r.removeAttribute("data-style")}
 function tmUpd(){document.querySelectorAll("#tm [data-th]").forEach(b=>b.classList.toggle("on",b.dataset.th===(thm||"auto")));document.querySelectorAll("#tm [data-sty]").forEach(b=>b.classList.toggle("on",b.dataset.sty===effStyle()));const dd=document.documentElement.getAttribute("data-den")==="comfy"?"comfy":"compact";document.querySelectorAll("#tm [data-den]").forEach(b=>b.classList.toggle("on",b.dataset.den===dd))}
 const lsSet=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
 $("theme").onclick=()=>{tmUpd();$("tm").hidden=false};
-document.querySelectorAll("#tm [data-th]").forEach(b=>b.onclick=()=>{thm=b.dataset.th==="auto"?null:b.dataset.th;lsSet("fxbt-theme",thm);applyTheme();tmUpd()});
+document.querySelectorAll("#tm [data-th]").forEach(b=>b.onclick=()=>{thm=b.dataset.th==="auto"?null:b.dataset.th;lsSet("fxbt-theme",thm||"auto");applyTheme();tmUpd()});
 document.querySelectorAll("#tm [data-sty]").forEach(b=>b.onclick=()=>{sty=["mint","flat","glass","plain"].includes(b.dataset.sty)?b.dataset.sty:"mint";lsSet("fxbt-style",sty);applyStyle();tmUpd()});
 $("tm-ok").onclick=()=>{$("tm").hidden=true};document.querySelectorAll("#tm [data-den]").forEach(b=>b.onclick=()=>{const c=b.dataset.den==="comfy";if(c)document.documentElement.setAttribute("data-den","comfy");else document.documentElement.removeAttribute("data-den");lsSet("fxbt-den",c?"comfy":null);tmUpd()});
 
