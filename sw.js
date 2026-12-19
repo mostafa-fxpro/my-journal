@@ -1,6 +1,6 @@
 /* Service Worker — بکتست استراتژی
    هر بار index.html را عوض کردی، عدد VERSION را یکی زیاد کن تا نسخه جدید روی گوشی‌ها بیاید. */
-const VERSION = "v14";
+const VERSION = "v17";
 const CORE = "fxbt-core-" + VERSION;
 const EXTRA = "fxbt-extra";            // فونت، کتابخانه اکسل و ... (بین نسخه‌ها می‌ماند)
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest",

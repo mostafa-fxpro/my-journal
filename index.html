@@ -1712,7 +1712,10 @@ html:not([data-style]) :is(#dtm,#imm,#flm,#acm) .box button.bks{background:color
     if(android)return "منوی ⋮ مرورگر Chrome را بزن و «Install app» (یا «Add to Home screen») را انتخاب کن.";
     return "از آیکون نصب کنار نوار آدرس Chrome یا Edge استفاده کن، یا از منوی مرورگر «Install».";
   }
+  var inTG=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);   // داخل مینی‌اپ تلگرام: راهنمای نصب لازم نیست
   function show(title,text,withInstall){
+    var ob=document.getElementById("ob");
+    if(ob&&!ob.hidden){setTimeout(function(){show(title,text,withInstall)},1500);return}   // تا آموزش شروع بسته نشده، نشان نده
     if(document.getElementById("fxbt-install"))return;
     var d=document.createElement("div");d.id="fxbt-install";
     d.innerHTML="<b>"+title+"</b><div>"+text+"</div><div class=ib>"+(withInstall?"<button class=go id=fxbt-go>📲 نصب اپ</button>":"")+"<button id=fxbt-x>بعداً</button></div>";
@@ -1720,13 +1723,46 @@ html:not([data-style]) :is(#dtm,#imm,#flm,#acm) .box button.bks{background:color
     d.querySelector("#fxbt-x").onclick=function(){hide(true)};
     var g=d.querySelector("#fxbt-go");if(g)g.onclick=doInstall;
   }
+  function openExt(){
+    var u=location.origin+location.pathname;
+    try{Telegram.WebApp.openLink(u,android?{try_browser:"chrome"}:undefined)}catch(e){try{window.open(u,"_blank")}catch(x){}}
+  }
+  function showTG(force){
+    var W=window.Telegram&&Telegram.WebApp;if(!W)return;
+    if(!force&&dismissed())return;
+    var ob=document.getElementById("ob");
+    if(ob&&!ob.hidden){setTimeout(function(){showTG(force)},1500);return}
+    hide(false);
+    var canHome=!!(W.addToHomeScreen&&W.isVersionAtLeast&&W.isVersionAtLeast("8.0"));
+    function build(canAdd){
+      if(!canAdd&&!force)return;
+      if(document.getElementById("fxbt-install"))return;
+      var d=document.createElement("div");d.id="fxbt-install";
+      d.innerHTML="<b>📲 نصب اپ</b><div>"+(canAdd?"اپ را روی صفحه اصلی گوشی اضافه کن تا با یک لمس باز شود.":"برای نصب مستقل، اپ را در مرورگر باز کن.")+"</div><div class=ib>"+(canAdd?"<button class=go id=fxbt-home>📲 افزودن به صفحه اصلی</button>":"")+"<button id=fxbt-ext>🌐 نصب از مرورگر</button><button id=fxbt-x>بعداً</button></div><div style='font-size:11px;opacity:.7;margin-top:6px'>نسخه‌ی مرورگر داده‌هایش را جدا نگه می‌دارد؛ برای انتقال از «بکاپ» داخل اپ استفاده کن.</div>";
+      document.body.appendChild(d);
+      d.querySelector("#fxbt-x").onclick=function(){hide(true)};
+      d.querySelector("#fxbt-ext").onclick=function(){
+        var n=0;try{n=S.trades.length}catch(e){}
+        if(!n){openExt();return}
+        d.innerHTML="<b>🌐 انتقال به نسخه‌ی مرورگر</b><div>نسخه‌ی مرورگر اطلاعات جدا دارد. برای اینکه معامله‌هایت را از دست ندهی:</div><div style='margin:6px 0'>۱) همین‌جا بکاپ بگیر<br>۲) در مرورگر باز کن و از <b>تنظیمات ← بازیابی اطلاعات از بکاپ</b> فایل را وارد کن</div><div class=ib><button class=go id=fxbt-bk>💾 ۱) بکاپ بگیر</button><button id=fxbt-open>🌐 ۲) باز کردن در مرورگر</button><button id=fxbt-x2>بستن</button></div>";
+        d.querySelector("#fxbt-bk").onclick=function(){try{var b=document.getElementById("bak");if(b&&b.onclick)b.onclick()}catch(e){}};
+        d.querySelector("#fxbt-open").onclick=function(){openExt()};
+        d.querySelector("#fxbt-x2").onclick=function(){hide(true)};
+      };
+      var h=d.querySelector("#fxbt-home");if(h)h.onclick=function(){try{W.addToHomeScreen()}catch(e){}hide(true)};
+    }
+    if(canHome&&W.checkHomeScreenStatus){
+      try{W.checkHomeScreenStatus(function(st){build(st==="missed"||st==="unknown")});return}catch(e){}
+    }
+    build(canHome);
+  }
   function doInstall(){if(!dp)return;var p=dp;dp=null;p.prompt();p.userChoice.then(function(){hide(false)})}
   function wire(){
     var b=document.getElementById("st-install"),m=document.getElementById("st-install-msg");
     if(!b||!m)return;
     if(standalone){b.disabled=true;b.textContent="✅ نصب شده";m.textContent="اپ روی همین گوشی نصب است.";return}
     if(!web){m.textContent="برای نصب، اپ را از لینک اینترنتی (https) باز کن، نه از فایل ذخیره‌شده.";return}
-    b.onclick=function(){if(dp){doInstall();return}m.textContent=steps()};
+    b.onclick=function(){if(inTG){showTG(true);return}if(dp){doInstall();return}m.textContent=steps()};
   }
   window.addEventListener("beforeinstallprompt",function(e){
     e.preventDefault();dp=e;
@@ -1736,6 +1772,7 @@ html:not([data-style]) :is(#dtm,#imm,#flm,#acm) .box button.bks{background:color
   wire();
   if(standalone||!web)return;
   window.addEventListener("load",function(){setTimeout(function(){
+    if(inTG){showTG(false);return}
     if(document.getElementById("fxbt-install")||dismissed())return;
     if(inApp)show("برای نصب، اپ را در مرورگر باز کن",steps(),false);
     else if(ios)show("نصب روی آیفون",steps(),false);
