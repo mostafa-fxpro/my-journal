@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>/* اسکریپت تلگرام فقط وقتی داخل تلگرام باز شده بارگذاری می‌شود */
+(function(){var s="";try{s=sessionStorage.getItem("__telegram__initParams")||""}catch(e){}
+if(/tgWebApp/.test(location.hash+location.search+s)||window.TelegramWebviewProxy||(window.external&&"notify" in window.external)||window.parent!==window)document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>')})();</script>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIzLjUiIGZpbGw9IiNGRkMzMzEiLz48cGF0aCBmaWxsPSIjMTAxOTJCIiBkPSJNMyA2aDF2OEgzek0yIDhoM3Y0SDJ6TTcgM2gxdjEwSDd6TTYgNWgzdjZINnpNMTEgMWgxdjloLTF6TTEwIDNoM3Y1aC0zeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjUgMCkiLz48L3N2Zz4=">
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2442,7 +2444,7 @@ if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){
 }
 </script>
 <style>
-#fxbt-install{position:fixed;inset-inline:10px;bottom:calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 10px);z-index:90;background:var(--card,#16223a);color:var(--ink,#e8eefc);border:1px solid var(--line,#2a3a5c);border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:13px/1.9 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right}
+#fxbt-install{position:fixed;inset-inline:10px;bottom:calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 10px);z-index:90;background:var(--mbox,var(--card,#16223a));color:var(--ink,#e8eefc);border:1px solid var(--line,#2a3a5c);border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:13px/1.9 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right}
 #fxbt-install b{display:block;margin-bottom:2px}
 #fxbt-install .ib{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 #fxbt-install button{font:inherit;border:0;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--soft,#22314f);color:inherit}
@@ -2489,7 +2491,7 @@ html:not([data-style]) :is(#dtm,#imm,#flm,#acm) .box button.bks{background:color
     if(inApp)return ios?"این صفحه داخل مرورگر یک برنامه (مثلاً تلگرام) باز شده. دکمه ⋯ یا Share را بزن، «Open in Safari» را انتخاب کن و از آنجا نصب کن."
       :"این صفحه داخل مرورگر یک برنامه (مثلاً تلگرام) باز شده. منوی ⋮ بالای صفحه را بزن، «Open in browser» یا «باز کردن در Chrome» را انتخاب کن و از آنجا نصب کن.";
     if(ios)return "دکمه Share (مربع با فلش) را بزن، بعد «Add to Home Screen» و سپس «Add».";
-    if(android)return "منوی ⋮ مرورگر Chrome را بزن و «Install app» (یا «Add to Home screen») را انتخاب کن.";
+    if(android)return "منوی مرورگر (Chrome یا Edge) را باز کن و «Install app» یا «Add to Home screen» / «Add to phone» را انتخاب کن.";
     return "از آیکون نصب کنار نوار آدرس Chrome یا Edge استفاده کن، یا از منوی مرورگر «Install».";
   }
   var inTG=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);   // داخل مینی‌اپ تلگرام: راهنمای نصب لازم نیست
@@ -2546,7 +2548,7 @@ html:not([data-style]) :is(#dtm,#imm,#flm,#acm) .box button.bks{background:color
   }
   window.addEventListener("beforeinstallprompt",function(e){
     e.preventDefault();dp=e;
-    if(!standalone&&!inApp&&!dismissed())show("نصب روی گوشی","با نصب، اپ مثل یک برنامه معمولی روی صفحه اصلی می‌نشیند و آفلاین هم کار می‌کند.",true);
+    if(!standalone&&!inApp&&!dismissed())show("نصب اپ","با نصب، اپ مثل یک برنامه معمولی روی صفحه اصلی می‌نشیند و آفلاین هم کار می‌کند.",true);
   });
   window.addEventListener("appinstalled",function(){hide(false);standalone=true;dp=null;wire()});
   wire();
