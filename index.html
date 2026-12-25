@@ -1927,7 +1927,7 @@ try{const ex=id=>{const b=$(id);if(b)b.click();else toast("چند لحظه بع�
   let bannerHidden=false;
   try{bannerHidden=localStorage.getItem(bannerKey)==="1"}catch(e){}
   function showBannerState(){
-    $s("gd-banner").hidden=!(record&&statusLevel==="error");
+    $s("gd-banner").hidden=bannerHidden||!(record&&statusLevel==="error");
     $s("gd-banner-toggle").textContent=bannerHidden?"نمایش نوار همگام‌سازی":"مخفی کردن نوار همگام‌سازی";
   }
   function changeBanner(hidden){
@@ -2564,7 +2564,8 @@ html:not([data-style]) :is(#dtm,#imm,#flm,#acm) .box button.bks{background:color
 <style>
 #gd-choice,#txm .box,#sm .box,#mgm .box,#wm .box,#rsm .box,#e2m .box,#mtg .box,#flm .box,#dtm .box,#acm .box,#imm .box,#ob .box{background:var(--bg)!important}
 #gd-choice::backdrop{background:rgba(0,0,0,.75)}
-#gd-banner-toggle,#gd-banner-toggle+p,#gd-dismiss{display:none!important}
+/* محو شدن تدریجی محتوا پشت منوی شناور */
+html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 48px);background:linear-gradient(to top,var(--bg) 0%,var(--bg) 35%,color-mix(in srgb,var(--bg) 75%,transparent) 65%,transparent 100%);pointer-events:none;z-index:4}
 details.grp{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--soft)}
 details.grp>summary{cursor:pointer;padding:16px;font-weight:600}
 details.grp[open]{padding:0 8px 8px}
